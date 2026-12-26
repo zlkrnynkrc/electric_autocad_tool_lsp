@@ -2,7 +2,7 @@
 
 
 
-AutoCAD ortamında elektrik projelendirme, kablo tava çizimi, hat/sembol yönetimi, metraj, yükleme cetveli ve toplu düzenleme iş akışlarını hızlandırmak için hazırlanmış AutoLISP rutinleri koleksiyonudur[cite: 1, 2, 3, 4, 5, 6, 7].
+AutoCAD ortamında elektrik projelendirme, kablo tavası çizimi, pano ve trafo köşkü yerleşimi, hat/sembol yönetimi, metraj, yükleme cetveli ve toplu düzenleme iş akışlarını hızlandırmak için hazırlanmış açık kaynaklı AutoLISP rutinleri koleksiyonudur[cite: 1, 2, 3, 4, 5, 6, 7, 8, 9].
 
 
 
@@ -20,6 +20,10 @@ AutoCAD ortamında elektrik projelendirme, kablo tava çizimi, hat/sembol yönet
 
 | `eyardimci.lsp` | `ENUM`, `EYUK`, `EKONTROL`, `EMETRAJ`, `ECINS`, `ECEVIR`, `EGOSTER`, `ELEJANT`, `EKATMAN`, `ESEM`, `EDIZ`, `EOLCEK`, `EALTLIK`, `EYARDIM` | Metraj (CSV/tablo/fire/iniş-çıkış payı), önekli/otomatik numaralandırma, 3 faz yük dengeleme ve CSV çıktısı, hata kontrolü, sembol yerleştirme | Önce `ekablo.lsp` yüklenmeli; Visual LISP / ActiveX (`vl-load-com`)[cite: 2] |
 
+| `kosk.lsp` | `KOSK` | Trafo köşkü çizim aracı: yerleşim planı, ön/yan görünüşler, A-A kesiti, hücre ön görünüşleri, topraklama planı ve tek hat şeması (`kosk_ornek.csv` ile CSV destekli) | AutoLISP; birim: mm, CSV ayırıcı: `;`[cite: 8] |
+
+| `elektrik pano.lsp` | `PANO`, `PANOEKLE`, `PANODIZ`, `PANORAPOR` | Pano iç yerleşim taslağı: elle veya CSV (`pano_ornek.csv`) ile şalt cihazı girişi, DIN ray ve delikli kablo kanalı dizimi, sonradan parça ekleme/yeniden dizme ve malzeme listesi | Visual LISP / ActiveX (`vl-load-com`); birim: mm[cite: 9] |
+
 | `toplu yazı yaz.lsp` | `TOPLUYAZI` | Seçili nesnelerin merkezine veya tıklanan noktalara sabit ya da artan numaralı metin ekleme | AutoCAD 2021 ve LT uyumlu (ActiveX gerektirmez)[cite: 4] |
 
 | `toplu scale.lsp` | `TOPLUSCALE` | Seçili nesneleri kendi merkezlerine veya ortak noktaya göre çarpan/referans ile ölçekleme (isteğe bağlı eskiyi silme) | AutoCAD 2021 uyumlu (ActiveX gerektirmez)[cite: 5] |
@@ -34,7 +38,7 @@ AutoCAD ortamında elektrik projelendirme, kablo tava çizimi, hat/sembol yönet
 
 
 
-1. Depodaki `.lsp` dosyalarını yerel bir klasöre indirin (repo içinde boşluksuz dosya adları kullanmanız önerilir, örn. `toplu-yazi-yaz.lsp`).
+1. Depodaki `.lsp` dosyalarını yerel bir klasöre indirin (repo içinde boşluksuz dosya adları kullanmanız önerilir, örn. `elektrik-pano.lsp`, `toplu-yazi-yaz.lsp`).
 
 2. AutoCAD komut satırında `APPLOAD` çalıştırın ve kullanacağınız dosyaları yükleyin[cite: 3].
 
@@ -47,6 +51,26 @@ AutoCAD ortamında elektrik projelendirme, kablo tava çizimi, hat/sembol yönet
 
 
 ## Öne Çıkan Özellikler
+
+
+
+### Trafo Köşkü (`kosk.lsp`)
+
+* Hazır modeller (`Model`), prefabrik köşk tipleri (`Prefab`), CSV içe/dışa aktarma (`kosk_ornek.csv`) veya elle giriş seçenekleri sunar[cite: 8].
+
+* Tek komutla yerleşim planı, ön/yan görünüşler, OG bölümü A-A kesiti, hücre ön görünüşleri, topraklama planı/kazık detayı ve tek hat şeması üretir[cite: 8].
+
+* Koridor yetersizliği, trafo sığmama ve yetersiz köşk uzunluğu gibi durumlarda çizim üzerinde ve komut satırında uyarı verir[cite: 8].
+
+
+
+### Pano İç Yerleşim (`elektrik pano.lsp`)
+
+* `Anasalter`, `Parafudr`, `Kacak`, `Sigorta`, `Kontaktor`, `Role` ve `Diger` cihazlarını `PNL2_*` blokları olarak renklendirilmiş ön görünüşleriyle oluşturur[cite: 9].
+
+* `Standart` ve `Kompakt` yerleşim modlarıyla 35 mm DIN ray, delikli kablo kanalı ve yedeklilik yüzdesi hesabını otomatik yapar[cite: 9].
+
+* `PANOEKLE` ve `PANODIZ` ile mevcut panoya sonradan parça ekleyip tüm panoyu yeniden dizilebilir, `PANORAPOR` ile malzeme listesi alınabilir[cite: 9].
 
 
 
@@ -80,12 +104,22 @@ AutoCAD ortamında elektrik projelendirme, kablo tava çizimi, hat/sembol yönet
 
 
 
+## Katkıda Bulunma ve Özgür Kullanım
+
+
+
+Bu depodaki tüm araçlar **herkese açıktır**. İsteyen herkes kodu dilediği gibi kullanabilir, değiştirebilir, geliştirebilir, kendi proje standartlarına göre uyarlayabilir ve yeniden paylaşabilir. Hata düzeltmeleri, yeni komutlar ve iyileştirmelerle herkesin bu araçları daha da mükemmelleştirmesi memnuniyetle karşılanır — Pull Request (PR) gönderebilir veya kendi fork'unuz üzerinden geliştirmeye devam edebilirsiniz.
+
+
+
 ## Notlar ve Sınırlamalar
 
-* `eyardimci.lsp` ve `yazıları say.lsp` COM/ActiveX çağrıları kullandığı için LT sürümlerinde kısıtlı çalışabilir[cite: 2, 7].
+* `kosk.lsp` ve `elektrik pano.lsp` içindeki model, cihaz ölçüleri ve tipler **örnek değerlerdir** (resmî TEDAŞ tip projesi değildir); uygulama öncesinde imalatçı katalogları, şartname ve yönetmeliklere göre doğrulanmalıdır[cite: 8, 9].
+
+* `eyardimci.lsp`, `elektrik pano.lsp` ve `yazıları say.lsp` COM/ActiveX çağrıları (`vl-load-com`) kullandığı için LT sürümlerinde kısıtlı çalışabilir[cite: 2, 7, 9].
 
 * `ekablo.lsp` çizgi tipi oluştururken geçici `.lin` dosyası yazar ve `_.UNDO` / `DYNMODE` sistem değişkenlerini geçici olarak değiştirir[cite: 3].
 
-* `tray.lsp` içinde yalnızca `TRAY` ile üretilmiş ve eksen verisi ko
+* `tray.lsp` içinde yalnızca `TRAY` ile üretilmiş ve eksen verisi korunm
 
-* runmuş hatlar tam run düzenlemeyi destekler[cite: 1].
+* uş hatlar tam run düzenlemeyi destekler[cite: 1].
