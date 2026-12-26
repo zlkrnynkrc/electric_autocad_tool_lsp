@@ -1,0 +1,10 @@
+tip;etiket;kutup;akim;adet;genislik;yukseklik;grup
+ANA;Q1;4;63;1;;;
+PARAFUDR;FP1;4;-;1;;;
+KACAK;KA1;4;40;1;;;
+SIGORTA;F1;1;16;6;;;KA1
+KACAK;KA2;2;40;1;;;
+SIGORTA;F2;1;10;4;;;KA2
+SIGORTA;F3;3;25;1;;;
+KONTAKTOR;KM1;3;18;2;;;
+ROLE;KR1;1;-;3;;;
